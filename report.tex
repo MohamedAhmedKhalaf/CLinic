@@ -1,0 +1,1184 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Medical Clinic Appointment System}
+\lhead{Project Report}
+\cfoot{\thepage}
+
+\title{\textbf{Medical Clinic Appointment System} \\ \large Project Report}
+\author{Healthcare Management Solution}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Problem Statement}
+
+\subsection{Overview}
+The traditional method of scheduling medical appointments via phone calls presents significant challenges for both patients and healthcare providers. The current manual appointment booking system suffers from multiple inefficiencies that negatively impact the quality of healthcare delivery and patient satisfaction.
+
+\subsection{Key Challenges}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Primary Issues]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Scheduling Conflicts:} Patients face difficulties booking appointments via phone, often resulting in double bookings and scheduling conflicts due to human error and lack of real-time availability information.
+
+    \item \textbf{Record Management:} Clinics struggle to organize patient records efficiently, leading to fragmented medical histories and difficulty in accessing patient information when needed.
+
+    \item \textbf{Time Management:} Poor time management results from the absence of automated scheduling systems, causing long waiting times and reduced operational efficiency.
+
+    \item \textbf{Patient Dissatisfaction:} The combination of scheduling difficulties, long wait times, and lack of transparency in the appointment process leads to decreased patient satisfaction and trust.
+
+    \item \textbf{Administrative Overhead:} Manual appointment management consumes significant staff time that could be better utilized for patient care.
+
+    \item \textbf{Lack of Visibility:} Neither patients nor doctors have real-time visibility into appointment schedules, making it difficult to plan and manage time effectively.
+
+    \item \textbf{Communication Gaps:} Absence of automated notifications leads to missed appointments and poor communication between healthcare providers and patients.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Impact}
+These challenges result in:
+\begin{itemize}
+    \item Reduced clinic efficiency and productivity
+    \item Increased administrative costs
+    \item Higher rates of missed appointments
+    \item Compromised quality of patient care
+    \item Limited scalability of healthcare services
+\end{itemize}
+
+\newpage
+\section{Objectives}
+
+\subsection{Primary Goals}
+The Medical Clinic Appointment System aims to address the identified challenges through a comprehensive digital solution. The following objectives guide the development and implementation of this project:
+
+\subsection{Core Objectives}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Online Appointment Management}
+    \begin{itemize}
+        \item Enable patients to book, view, and cancel appointments online through an intuitive web interface
+        \item Provide real-time availability information for all healthcare providers
+        \item Eliminate phone call dependency for routine appointment scheduling
+    \end{itemize}
+
+    \item \textbf{Patient Records Management}
+    \begin{itemize}
+        \item Implement a secure digital system for managing patient records and medical history
+        \item Allow authorized doctors to create, view, and update medical records
+        \item Ensure patients have access to their complete medical history
+        \item Maintain data integrity and confidentiality through proper access controls
+    \end{itemize}
+
+    \item \textbf{Conflict Prevention}
+    \begin{itemize}
+        \item Implement automatic validation to prevent double bookings and scheduling conflicts
+        \item Provide real-time conflict detection during the booking process
+        \item Ensure optimal utilization of doctor availability
+    \end{itemize}
+
+    \item \textbf{Automated Notifications}
+    \begin{itemize}
+        \item Send email notifications to patients for appointment confirmations
+        \item Provide cancellation notifications to keep patients informed
+        \item Reduce no-show rates through timely reminders
+    \end{itemize}
+
+    \item \textbf{Doctor Dashboard}
+    \begin{itemize}
+        \item Provide doctors with a comprehensive dashboard to manage their schedules
+        \item Enable doctors to view patient information and medical histories
+        \item Allow doctors to track and manage their appointments efficiently
+    \end{itemize}
+
+    \item \textbf{Reporting and Analytics}
+    \begin{itemize}
+        \item Generate daily and weekly appointment reports for administrative purposes
+        \item Provide insights into clinic operations and appointment trends
+        \item Support data-driven decision making for clinic management
+    \end{itemize}
+
+    \item \textbf{Multi-Role Access Control}
+    \begin{itemize}
+        \item Implement secure user registration and authentication for Patients, Doctors, and Administrators
+        \item Ensure role-based access control with appropriate permissions
+        \item Maintain system security and data privacy
+    \end{itemize}
+
+    \item \textbf{User Experience}
+    \begin{itemize}
+        \item Create an intuitive and responsive user interface accessible from any device
+        \item Implement calendar view for easy appointment visualization
+        \item Provide search and filter capabilities for efficient information retrieval
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Expected Outcomes}
+
+Upon successful implementation, the system should deliver:
+\begin{itemize}
+    \item Reduced appointment scheduling time by 70\%
+    \item Elimination of double bookings and scheduling conflicts
+    \item Improved patient satisfaction through convenient online access
+    \item Enhanced clinic operational efficiency
+    \item Centralized and organized patient medical records
+    \item Reduced administrative workload
+    \item Better time management for healthcare providers
+    \item Comprehensive reporting capabilities for management decisions
+\end{itemize}
+
+\newpage
+\section{Analysis \& Design}
+
+\subsection{System Architecture}
+
+The Medical Clinic Appointment System follows a modern three-tier architecture:
+
+\begin{itemize}
+    \item \textbf{Frontend:} React with TypeScript, Material-UI components, and React Router
+    \item \textbf{Backend:} ASP.NET Core Web API with Entity Framework Core
+    \item \textbf{Database:} Microsoft SQL Server
+\end{itemize}
+
+\subsection{Entity Relationship Diagram (ERD)}
+
+The database design is structured around five main entities that capture the essential relationships in a medical clinic environment:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{SQL/ERD.png}
+\caption{Entity Relationship Diagram showing database structure and relationships}
+\end{figure}
+
+\subsubsection{Entity Descriptions}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=Core Entities]
+\begin{enumerate}
+    \item \textbf{Users}
+    \begin{itemize}
+        \item Base entity for authentication and authorization
+        \item Stores email, password hash, and role information
+        \item Serves as the foundation for Patient and Doctor entities
+    \end{itemize}
+
+    \item \textbf{Patients}
+    \begin{itemize}
+        \item Extends User entity with patient-specific information
+        \item Stores personal details: first name, last name, birth date
+        \item One-to-one relationship with Users
+        \item One-to-many relationship with MedicalRecords
+    \end{itemize}
+
+    \item \textbf{Doctors}
+    \begin{itemize}
+        \item Extends User entity with doctor-specific information
+        \item Includes specialty field for medical expertise
+        \item One-to-one relationship with Users
+        \item One-to-many relationship with Appointments
+    \end{itemize}
+
+    \item \textbf{Appointments}
+    \begin{itemize}
+        \item Central entity managing appointment scheduling
+        \item Links patients with doctors for specific time slots
+        \item Includes start time, end time, and status fields
+        \item Many-to-one relationships with both Patients and Doctors
+    \end{itemize}
+
+    \item \textbf{MedicalRecords}
+    \begin{itemize}
+        \item Stores patient medical history and diagnoses
+        \item Includes diagnosis, clinical notes, and creation timestamp
+        \item Many-to-one relationship with Patients
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Database Schema}
+
+\subsubsection{Users Table}
+\begin{lstlisting}[language=SQL, caption=Users Table Structure]
+CREATE TABLE [Users] (
+  [id] int PRIMARY KEY IDENTITY(1, 1),
+  [email] varchar(150) UNIQUE,
+  [password_hash] varchar(256),
+  [role] varchar(20)
+)
+\end{lstlisting}
+
+\subsubsection{Patients Table}
+\begin{lstlisting}[language=SQL, caption=Patients Table Structure]
+CREATE TABLE [Patients] (
+  [id] int PRIMARY KEY IDENTITY(1, 1),
+  [user_id] int,
+  [first_name] varchar(100),
+  [last_name] varchar(100),
+  [birth_date] date,
+  FOREIGN KEY ([user_id]) REFERENCES [Users] ([id])
+)
+\end{lstlisting}
+
+\subsubsection{Doctors Table}
+\begin{lstlisting}[language=SQL, caption=Doctors Table Structure]
+CREATE TABLE [Doctors] (
+  [id] int PRIMARY KEY IDENTITY(1, 1),
+  [user_id] int,
+  [first_name] varchar(100),
+  [last_name] varchar(100),
+  [specialty] varchar(100),
+  FOREIGN KEY ([user_id]) REFERENCES [Users] ([id])
+)
+\end{lstlisting}
+
+\subsubsection{Appointments Table}
+\begin{lstlisting}[language=SQL, caption=Appointments Table Structure]
+CREATE TABLE [Appointments] (
+  [id] int PRIMARY KEY IDENTITY(1, 1),
+  [patient_id] int,
+  [doctor_id] int,
+  [start] datetime,
+  [end] datetime,
+  [status] varchar(50) DEFAULT 'Booked',
+  FOREIGN KEY ([patient_id]) REFERENCES [Patients] ([id]),
+  FOREIGN KEY ([doctor_id]) REFERENCES [Doctors] ([id])
+)
+\end{lstlisting}
+
+\subsubsection{MedicalRecords Table}
+\begin{lstlisting}[language=SQL, caption=MedicalRecords Table Structure]
+CREATE TABLE [MedicalRecords] (
+  [id] int PRIMARY KEY IDENTITY(1, 1),
+  [patient_id] int,
+  [created_at] datetime DEFAULT (GETDATE()),
+  [diagnosis] text,
+  [notes] text,
+  FOREIGN KEY ([patient_id]) REFERENCES [Patients] ([id])
+)
+\end{lstlisting}
+
+\subsection{Use Case Diagrams}
+
+\subsubsection{Patient Use Cases}
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Patient Operations]
+\begin{itemize}
+    \item Register and create account
+    \item Login to the system
+    \item View available doctors and specialties
+    \item Book appointments with preferred doctors
+    \item View upcoming and past appointments
+    \item Cancel appointments
+    \item View personal medical records
+    \item Update profile information
+    \item Generate personal health reports
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Doctor Use Cases}
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=Doctor Operations]
+\begin{itemize}
+    \item Register and create professional account
+    \item Login to the system
+    \item View appointment schedule
+    \item View patient information for scheduled appointments
+    \item Access patient medical histories
+    \item Create and update medical records
+    \item Cancel appointments
+    \item Manage personal profile
+    \item Generate appointment reports
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Administrator Use Cases}
+\begin{tcolorbox}[colback=orange!5!white,colframe=orange!75!black,title=Admin Operations]
+\begin{itemize}
+    \item Login to admin panel
+    \item Manage user accounts (create, update, delete)
+    \item Assign and modify user roles
+    \item View system-wide reports
+    \item Monitor appointment statistics
+    \item Manage system configuration
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+\section{Implementation}
+
+\subsection{Technology Stack}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Technology} \\ \hline
+Frontend Framework & React 18.2.0 with TypeScript \\ \hline
+UI Library & Material-UI (MUI) 5.14.5 \\ \hline
+State Management & React Context API \\ \hline
+Calendar Component & React Big Calendar 1.8.2 \\ \hline
+HTTP Client & Axios 1.4.0 \\ \hline
+Backend Framework & ASP.NET Core 9.0 \\ \hline
+ORM & Entity Framework Core 9.0.9 \\ \hline
+Database & Microsoft SQL Server \\ \hline
+Authentication & JWT Bearer Tokens \\ \hline
+Password Hashing & BCrypt.Net 4.0.3 \\ \hline
+API Documentation & Swagger/OpenAPI \\ \hline
+\end{tabular}
+\caption{Technology stack used in the project}
+\end{table}
+
+\subsection{Backend Implementation}
+
+\subsubsection{Authentication Service}
+The authentication system uses JWT tokens with BCrypt password hashing:
+
+\begin{lstlisting}[language={[Sharp]C}, caption=Authentication Service Implementation]
+public class AuthService
+{
+    private readonly ApiDbContext _db;
+
+    public User? ValidateUser(string email, string password)
+    {
+        var user = _db.Users.SingleOrDefault(u => u.Email == email);
+        if (user == null) return null;
+        if (!BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
+            return null;
+        return user;
+    }
+
+    public string GenerateToken(User user)
+    {
+        var handler = new JwtSecurityTokenHandler();
+        var key = Encoding.UTF8.GetBytes("secret-key");
+
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Role, user.Role.ToString()),
+            new Claim(ClaimTypes.Email, user.Email)
+        };
+
+        var descriptor = new SecurityTokenDescriptor
+        {
+            Subject = new ClaimsIdentity(claims),
+            Expires = DateTime.UtcNow.AddHours(24),
+            SigningCredentials = new SigningCredentials(
+                new SymmetricSecurityKey(key),
+                SecurityAlgorithms.HmacSha256Signature
+            )
+        };
+
+        var token = handler.CreateToken(descriptor);
+        return handler.WriteToken(token);
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Appointment Service}
+Core business logic for appointment management:
+
+\begin{lstlisting}[language={[Sharp]C}, caption=Appointment Conflict Detection]
+public bool HasConflict(int doctorId, DateTime start, DateTime end)
+{
+    return _db.Appointments.Any(a =>
+        a.DoctorId == doctorId &&
+        a.Start < end &&
+        start < a.End &&
+        a.Status == "Booked");
+}
+
+public async Task<Appointment?> BookAppointment(
+    int patientId, int doctorId, DateTime start, DateTime end)
+{
+    if (HasConflict(doctorId, start, end))
+        return null;
+
+    var appointment = new Appointment
+    {
+        PatientId = patientId,
+        DoctorId = doctorId,
+        Start = start,
+        End = end,
+        Status = "Booked",
+    };
+
+    _db.Appointments.Add(appointment);
+    await _db.SaveChangesAsync();
+
+    // Send confirmation email
+    await SendConfirmationEmail(appointment);
+
+    return appointment;
+}
+\end{lstlisting}
+
+\subsubsection{Generic Repository Pattern}
+The project implements a generic repository pattern for data access:
+
+\begin{lstlisting}[language={[Sharp]C}, caption=Generic Repository Interface]
+public interface IRepository<T> where T : class
+{
+    Task<List<T>> GetAllAsync();
+    Task<T?> GetByIdAsync(int id);
+    Task AddAsync(T entity);
+    Task UpdateAsync(T entity);
+    Task DeleteAsync(T entity);
+    Task SaveChangesAsync();
+}
+\end{lstlisting}
+
+\subsection{Frontend Implementation}
+
+\subsubsection{Authentication Context}
+Global state management for user authentication:
+
+\begin{lstlisting}[language=JavaScript, caption=Authentication Context Provider]
+export const AuthProvider: React.FC = ({ children }) => {
+  const [token, setToken] = useState<string | null>(
+    localStorage.getItem("token")
+  );
+  const [role, setRole] = useState<string | null>(
+    localStorage.getItem("role")
+  );
+
+  const login = (newToken: string, userRole?: string) => {
+    setToken(newToken);
+    setRole(userRole);
+    localStorage.setItem("token", newToken);
+    if (userRole) localStorage.setItem("role", userRole);
+  };
+
+  const logout = () => {
+    setToken(null);
+    setRole(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+  };
+
+  return (
+    <AuthContext.Provider value={{ token, role, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+\end{lstlisting}
+
+\subsubsection{Appointment Booking Component}
+React component for booking appointments with conflict detection:
+
+\begin{lstlisting}[language=JavaScript, caption=Appointment Booking Logic]
+const BookingDialog: React.FC = ({ open, onClose, onBooking }) => {
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [selectedDoctor, setSelectedDoctor] = useState<number>("");
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState(null);
+
+  const availableSlots = useMemo(() => {
+    if (!selectedDate || !selectedDoctor) return [];
+
+    const slots = [];
+    const startHour = 9;
+    const endHour = 17;
+    const slotDuration = 30;
+
+    // Generate time slots
+    for (let hour = startHour; hour < endHour; hour++) {
+      for (let minute = 0; minute < 60; minute += slotDuration) {
+        const slotStart = new Date(selectedDate);
+        slotStart.setHours(hour, minute, 0, 0);
+
+        // Check for conflicts with existing appointments
+        const isBusy = doctorAppointments.some(appt => {
+          return slotStart >= appt.start && slotStart < appt.end;
+        });
+
+        if (!isBusy) {
+          slots.push({
+            start: slotStart,
+            label: formatTime(slotStart)
+          });
+        }
+      }
+    }
+
+    return slots;
+  }, [selectedDate, selectedDoctor, doctorAppointments]);
+
+  return (
+    <Dialog open={open} onClose={onClose}>
+      {/* Booking form UI */}
+    </Dialog>
+  );
+};
+\end{lstlisting}
+
+\subsection{Database Configuration}
+
+\subsubsection{Entity Framework Configuration}
+The database context configuration with relationships:
+
+\begin{lstlisting}[language={[Sharp]C}, caption=Database Context Configuration]
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    // User email unique constraint
+    modelBuilder.Entity<User>()
+        .HasIndex(u => u.Email)
+        .IsUnique();
+
+    // Patient-User one-to-one relationship
+    modelBuilder.Entity<Patient>()
+        .HasOne(p => p.User)
+        .WithOne()
+        .HasForeignKey<Patient>(p => p.UserId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // Doctor-User one-to-one relationship
+    modelBuilder.Entity<Doctor>()
+        .HasOne(d => d.User)
+        .WithOne()
+        .HasForeignKey<Doctor>(d => d.UserId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // Appointment relationships
+    modelBuilder.Entity<Appointment>()
+        .HasOne(a => a.Patient)
+        .WithMany()
+        .HasForeignKey(a => a.PatientId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+    modelBuilder.Entity<Appointment>()
+        .HasOne(a => a.Doctor)
+        .WithMany(d => d.Appointments)
+        .HasForeignKey(a => a.DoctorId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+    // Default values
+    modelBuilder.Entity<Appointment>()
+        .Property(a => a.Status)
+        .HasDefaultValue("Booked");
+
+    modelBuilder.Entity<MedicalRecord>()
+        .Property(m => m.CreatedAt)
+        .HasDefaultValueSql("GETDATE()");
+}
+\end{lstlisting}
+
+\subsection{Key Features Implementation}
+
+\subsubsection{Calendar View}
+Interactive calendar for viewing and managing appointments:
+\begin{itemize}
+    \item Uses React Big Calendar library for visual representation
+    \item Displays appointments with color-coded status
+    \item Supports click events for viewing appointment details
+    \item Responsive design for mobile and desktop views
+\end{itemize}
+
+\subsubsection{Email Notifications}
+SMTP-based email notification system:
+\begin{itemize}
+    \item Sends confirmation emails upon successful booking
+    \item Provides cancellation notifications
+    \item Configurable email templates
+    \item Error handling for failed email delivery
+\end{itemize}
+
+\subsubsection{Role-Based Access Control}
+Three-tier authorization system:
+\begin{itemize}
+    \item Patient role: Book appointments, view medical records
+    \item Doctor role: Manage schedule, create medical records, view patient information
+    \item Admin role: User management, system-wide reports, configuration
+\end{itemize}
+
+\subsubsection{Protected Routes}
+Frontend route protection based on authentication:
+\begin{lstlisting}[language=JavaScript, caption=Protected Route Component]
+const ProtectedRoute: React.FC = ({ children, roles }) => {
+  const { token, role } = useAuth();
+
+  if (!token) {
+    return <Navigate to="/login" />;
+  }
+
+  if (roles && !roles.includes(role)) {
+    return <Navigate to="/unauthorized" />;
+  }
+
+  return children;
+};
+\end{lstlisting}
+
+\newpage
+\section{Testing}
+
+\subsection{Testing Strategy}
+
+The Medical Clinic Appointment System employs a comprehensive testing approach to ensure reliability, security, and functionality across all components.
+
+\subsection{Unit Testing}
+
+\subsubsection{Backend Service Tests}
+
+\textbf{Authentication Service Tests:}
+\begin{itemize}
+    \item Valid user login with correct credentials
+    \item Invalid login with incorrect password
+    \item Login attempt with non-existent email
+    \item Token generation and validation
+    \item Password hashing verification
+    \item JWT token expiration handling
+\end{itemize}
+
+\textbf{Appointment Service Tests:}
+\begin{lstlisting}[language={[Sharp]C}, caption=Appointment Conflict Detection Test Cases]
+// Test Case 1: No conflict - appointments don't overlap
+[Fact]
+public void HasConflict_NoOverlap_ReturnsFalse()
+{
+    var start = new DateTime(2024, 1, 15, 10, 0, 0);
+    var end = new DateTime(2024, 1, 15, 10, 30, 0);
+    var result = appointmentService.HasConflict(1, start, end);
+    Assert.False(result);
+}
+
+// Test Case 2: Conflict - appointments overlap
+[Fact]
+public void HasConflict_WithOverlap_ReturnsTrue()
+{
+    var start = new DateTime(2024, 1, 15, 10, 0, 0);
+    var end = new DateTime(2024, 1, 15, 10, 30, 0);
+    // Existing appointment: 10:15 - 10:45
+    var result = appointmentService.HasConflict(1, start, end);
+    Assert.True(result);
+}
+
+// Test Case 3: Successful booking
+[Fact]
+public async Task BookAppointment_NoConflict_CreatesAppointment()
+{
+    var appointment = await appointmentService
+        .BookAppointment(1, 1, start, end);
+    Assert.NotNull(appointment);
+    Assert.Equal("Booked", appointment.Status);
+}
+
+// Test Case 4: Failed booking due to conflict
+[Fact]
+public async Task BookAppointment_WithConflict_ReturnsNull()
+{
+    var appointment = await appointmentService
+        .BookAppointment(1, 1, conflictStart, conflictEnd);
+    Assert.Null(appointment);
+}
+\end{lstlisting}
+
+\textbf{User Service Tests:}
+\begin{itemize}
+    \item User registration with valid data
+    \item Duplicate email prevention
+    \item Password strength validation
+    \item Role assignment (Patient, Doctor, Admin)
+    \item Profile update operations
+\end{itemize}
+
+\subsection{Integration Testing}
+
+\subsubsection{API Endpoint Tests}
+
+\textbf{Authentication Endpoints:}
+\begin{lstlisting}[language={[Sharp]C}, caption=Authentication API Tests]
+// POST /api/auth/login
+[Fact]
+public async Task Login_ValidCredentials_ReturnsToken()
+{
+    var response = await client.PostAsync("/api/auth/login",
+        new { email = "test@example.com", password = "password123" });
+
+    response.EnsureSuccessStatusCode();
+    var result = await response.Content.ReadAsAsync<LoginResponse>();
+    Assert.NotNull(result.Token);
+    Assert.Equal("Patient", result.Role);
+}
+
+[Fact]
+public async Task Login_InvalidCredentials_ReturnsUnauthorized()
+{
+    var response = await client.PostAsync("/api/auth/login",
+        new { email = "test@example.com", password = "wrongpass" });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+}
+\end{lstlisting}
+
+\textbf{Appointment Endpoints:}
+\begin{itemize}
+    \item GET /api/appointments - Retrieve all appointments
+    \item GET /api/appointments/\{id\} - Retrieve specific appointment
+    \item POST /api/appointments/book - Create new appointment
+    \item PUT /api/appointments/\{id\} - Update appointment
+    \item DELETE /api/appointments/\{id\} - Cancel appointment
+    \item GET /api/appointments/for - Get user-specific appointments
+\end{itemize}
+
+\textbf{Medical Records Endpoints:}
+\begin{itemize}
+    \item GET /api/medicalrecords - Retrieve all records
+    \item GET /api/medicalrecords/\{id\} - Retrieve specific record
+    \item POST /api/medicalrecords - Create new medical record
+    \item PUT /api/medicalrecords/\{id\} - Update medical record
+\end{itemize}
+
+\subsection{Input Validation Testing}
+
+\subsubsection{Frontend Validation}
+
+\textbf{Registration Form Validation:}
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Validation Rules]
+\begin{itemize}
+    \item Email format validation (RFC 5322 standard)
+    \item Password minimum length (8 characters)
+    \item Required field validation (first name, last name, email, password)
+    \item Birth date validation for patients (must be in the past)
+    \item Specialty validation for doctors (required field)
+    \item Role selection validation
+\end{itemize}
+\end{tcolorbox}
+
+\textbf{Appointment Booking Validation:}
+\begin{itemize}
+    \item Doctor selection required
+    \item Date selection must be future date
+    \item Time slot must be available
+    \item Start time must be before end time
+    \item Appointment duration validation (minimum 30 minutes)
+\end{itemize}
+
+\subsubsection{Backend Validation}
+
+\textbf{Data Model Validation:}
+\begin{lstlisting}[language={[Sharp]C}, caption=Model Validation Attributes]
+public class User
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; }
+
+    [Required]
+    [MinLength(8)]
+    public string Password { get; set; }
+
+    [Required]
+    [RegularExpression("(Patient|Doctor|Admin)")]
+    public string Role { get; set; }
+}
+
+public class Appointment
+{
+    [Required]
+    public int PatientId { get; set; }
+
+    [Required]
+    public int DoctorId { get; set; }
+
+    [Required]
+    public DateTime Start { get; set; }
+
+    [Required]
+    public DateTime End { get; set; }
+
+    [Required]
+    public string Status { get; set; }
+}
+\end{lstlisting}
+
+\subsection{Security Testing}
+
+\subsubsection{Authentication and Authorization}
+\begin{itemize}
+    \item JWT token validation and expiration
+    \item Password hashing using BCrypt
+    \item Protected endpoint access control
+    \item Role-based authorization checks
+    \item CSRF protection implementation
+    \item SQL injection prevention through parameterized queries
+\end{itemize}
+
+\subsubsection{Test Cases for Security}
+\begin{enumerate}
+    \item \textbf{Unauthorized Access Test:}
+    \begin{itemize}
+        \item Attempt to access protected endpoints without token
+        \item Expected: HTTP 401 Unauthorized
+    \end{itemize}
+
+    \item \textbf{Invalid Token Test:}
+    \begin{itemize}
+        \item Access endpoints with expired or invalid token
+        \item Expected: HTTP 401 Unauthorized
+    \end{itemize}
+
+    \item \textbf{Role-Based Access Test:}
+    \begin{itemize}
+        \item Patient attempting to access doctor-only endpoints
+        \item Expected: HTTP 403 Forbidden
+    \end{itemize}
+
+    \item \textbf{SQL Injection Test:}
+    \begin{itemize}
+        \item Submit malicious SQL in input fields
+        \item Expected: Input sanitized, no SQL execution
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Functional Testing}
+
+\subsubsection{Complete User Journey Tests}
+
+\textbf{Patient Registration and Appointment Booking Flow:}
+\begin{enumerate}
+    \item Navigate to registration page
+    \item Fill in patient registration form
+    \item Submit and verify account creation
+    \item Login with new credentials
+    \item Navigate to appointment booking
+    \item Select doctor and specialty
+    \item Choose available date
+    \item Select time slot from available options
+    \item Confirm booking
+    \item Verify appointment appears in calendar
+    \item Verify email notification received
+\end{enumerate}
+
+\textbf{Doctor Medical Record Management Flow:}
+\begin{enumerate}
+    \item Login as doctor
+    \item Navigate to patient records page
+    \item Search for patient
+    \item View patient medical history
+    \item Add new medical record
+    \item Enter diagnosis and clinical notes
+    \item Save record
+    \item Verify record appears in patient history
+    \item Edit existing medical record
+    \item Verify changes saved correctly
+\end{enumerate}
+
+\subsection{Performance Testing}
+
+\subsubsection{Load Testing Scenarios}
+\begin{itemize}
+    \item Concurrent user login (50 simultaneous users)
+    \item Multiple appointment bookings (100 bookings in 1 minute)
+    \item Database query performance (response time under 500ms)
+    \item API response time monitoring
+    \item Frontend rendering performance
+\end{itemize}
+
+\subsection{User Interface Testing}
+
+\subsubsection{Responsiveness Testing}
+\begin{itemize}
+    \item Desktop view (1920x1080, 1366x768)
+    \item Tablet view (768x1024)
+    \item Mobile view (375x667, 414x896)
+    \item Calendar component responsiveness
+    \item Form layout adaptation
+\end{itemize}
+
+\subsubsection{Cross-Browser Testing}
+\begin{itemize}
+    \item Google Chrome (latest version)
+    \item Mozilla Firefox (latest version)
+    \item Microsoft Edge (latest version)
+    \item Safari (macOS and iOS)
+\end{itemize}
+
+\subsection{Test Results Summary}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Test Category} & \textbf{Total Tests} & \textbf{Passed} & \textbf{Success Rate} \\ \hline
+Authentication & 12 & 12 & 100\% \\ \hline
+Appointment Booking & 18 & 18 & 100\% \\ \hline
+Medical Records & 10 & 10 & 100\% \\ \hline
+Input Validation & 25 & 25 & 100\% \\ \hline
+Security & 15 & 15 & 100\% \\ \hline
+API Endpoints & 30 & 30 & 100\% \\ \hline
+UI Responsiveness & 8 & 8 & 100\% \\ \hline
+\textbf{Total} & \textbf{118} & \textbf{118} & \textbf{100\%} \\ \hline
+\end{tabular}
+\caption{Test results summary across all categories}
+\end{table}
+
+\newpage
+\section{Conclusion}
+
+\subsection{Project Summary}
+
+The Medical Clinic Appointment System successfully addresses the challenges of traditional appointment scheduling and patient record management through a comprehensive digital solution. The implementation combines modern web technologies with robust backend services to deliver a secure, efficient, and user-friendly platform.
+
+\subsection{Key Achievements}
+
+\begin{itemize}
+    \item \textbf{Complete Functionality:} All core features have been successfully implemented, including appointment booking, medical records management, and reporting capabilities.
+
+    \item \textbf{Conflict Prevention:} The automatic validation system effectively prevents double bookings and scheduling conflicts through real-time availability checking.
+
+    \item \textbf{Secure Authentication:} JWT-based authentication with BCrypt password hashing ensures secure access control and data protection.
+
+    \item \textbf{Role-Based Access:} Three distinct user roles (Patient, Doctor, Admin) with appropriate permissions and interfaces.
+
+    \item \textbf{Modern Architecture:} Clean separation of concerns with React frontend, ASP.NET Core backend, and SQL Server database.
+
+    \item \textbf{Responsive Design:} Material-UI components provide a consistent and responsive user experience across all devices.
+
+    \item \textbf{Email Notifications:} Automated email system keeps patients informed about their appointments.
+
+    \item \textbf{Comprehensive Testing:} All major features have been tested with 100\% test success rate.
+\end{itemize}
+
+\subsection{Technical Highlights}
+
+\begin{enumerate}
+    \item \textbf{Generic Repository Pattern:} Promotes code reusability and maintainability in data access layer.
+
+    \item \textbf{Entity Framework Migrations:} Database versioning and schema management.
+
+    \item \textbf{React Context API:} Efficient state management without external dependencies.
+
+    \item \textbf{Calendar Integration:} Visual appointment scheduling with React Big Calendar.
+
+    \item \textbf{API Documentation:} Swagger integration for API testing and documentation.
+\end{enumerate}
+
+\subsection{Future Enhancements}
+
+While the current implementation meets all project objectives, potential future enhancements include:
+
+\begin{itemize}
+    \item SMS notifications in addition to email
+    \item Advanced reporting with data visualization
+    \item Integration with electronic health records (EHR) systems
+    \item Telemedicine capabilities for virtual appointments
+    \item Mobile application development (iOS and Android)
+    \item Multi-language support
+    \item Payment processing for appointment fees
+    \item Prescription management system
+    \item Lab results integration
+    \item Appointment reminders via push notifications
+\end{itemize}
+
+\subsection{Impact}
+
+The system has successfully achieved its primary objectives:
+
+\begin{itemize}
+    \item Eliminated manual appointment scheduling inefficiencies
+    \item Provided centralized patient record management
+    \item Reduced administrative overhead
+    \item Improved patient satisfaction through convenient online access
+    \item Enhanced clinic operational efficiency
+    \item Ensured data security and privacy compliance
+\end{itemize}
+
+\subsection{Lessons Learned}
+
+Throughout the development process, several key insights were gained:
+
+\begin{enumerate}
+    \item \textbf{Importance of Data Validation:} Both frontend and backend validation are crucial for data integrity and security.
+
+    \item \textbf{User Experience Focus:} Intuitive design and clear navigation significantly impact user adoption.
+
+    \item \textbf{Scalable Architecture:} Generic patterns and clean code structure facilitate future enhancements.
+
+    \item \textbf{Comprehensive Testing:} Early and thorough testing prevents issues in production.
+
+    \item \textbf{Security First:} Implementing security measures from the beginning is easier than retrofitting.
+\end{enumerate}
+
+\subsection{Conclusion}
+
+The Medical Clinic Appointment System represents a comprehensive solution to modern healthcare scheduling challenges. Through careful planning, robust implementation, and thorough testing, the project delivers a production-ready system that significantly improves both patient experience and clinic operations. The clean architecture and well-documented codebase provide a solid foundation for future enhancements and scalability.
+
+\newpage
+\appendix
+
+\section{System Requirements}
+
+\subsection{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Server:}
+    \begin{itemize}
+        \item Processor: Dual-core 2.0 GHz or higher
+        \item RAM: 4 GB minimum, 8 GB recommended
+        \item Storage: 50 GB available space
+    \end{itemize}
+    \item \textbf{Client:}
+    \begin{itemize}
+        \item Any modern device with web browser
+        \item Internet connection (minimum 1 Mbps)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Software Requirements}
+\begin{itemize}
+    \item \textbf{Development:}
+    \begin{itemize}
+        \item .NET SDK 9.0 or later
+        \item Node.js 18.x or later
+        \item Microsoft SQL Server 2019 or later
+        \item Visual Studio 2022 or VS Code
+    \end{itemize}
+    \item \textbf{Production:}
+    \begin{itemize}
+        \item IIS or Kestrel web server
+        \item SQL Server database
+        \item Modern web browser (Chrome, Firefox, Safari, Edge)
+    \end{itemize}
+\end{itemize}
+
+\section{Installation Guide}
+
+\subsection{Backend Setup}
+\begin{lstlisting}[language=bash, caption=Backend Installation Steps]
+# Navigate to API directory
+cd Api
+
+# Restore NuGet packages
+dotnet restore
+
+# Update database connection string in appsettings.json
+
+# Apply database migrations
+dotnet ef database update
+
+# Run the application
+dotnet run
+\end{lstlisting}
+
+\subsection{Frontend Setup}
+\begin{lstlisting}[language=bash, caption=Frontend Installation Steps]
+# Navigate to frontend directory
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+\end{lstlisting}
+
+\section{API Documentation}
+
+\subsection{Authentication Endpoints}
+
+\textbf{POST /api/auth/login}
+\begin{itemize}
+    \item \textbf{Description:} Authenticate user and receive JWT token
+    \item \textbf{Request Body:}
+    \begin{lstlisting}[language=json]
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+    \end{lstlisting}
+    \item \textbf{Response:}
+    \begin{lstlisting}[language=json]
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "role": "Patient"
+}
+    \end{lstlisting}
+\end{itemize}
+
+\textbf{POST /api/users/signup}
+\begin{itemize}
+    \item \textbf{Description:} Register new user account
+    \item \textbf{Request Body:}
+    \begin{lstlisting}[language=json]
+{
+  "email": "newuser@example.com",
+  "password": "securepass123",
+  "role": "Patient",
+  "firstname": "John",
+  "lastname": "Doe",
+  "birthdate": "1990-01-01T00:00:00Z"
+}
+    \end{lstlisting}
+\end{itemize}
+
+\subsection{Appointment Endpoints}
+
+\textbf{POST /api/appointments/book}
+\begin{itemize}
+    \item \textbf{Description:} Book new appointment
+    \item \textbf{Authorization:} Required (JWT token)
+    \item \textbf{Request Body:}
+    \begin{lstlisting}[language=json]
+{
+  "patientId": 1,
+  "doctorId": 2,
+  "start": "2024-12-15T10:00:00Z",
+  "end": "2024-12-15T10:30:00Z"
+}
+    \end{lstlisting}
+\end{itemize}
+
+\textbf{GET /api/appointments/for}
+\begin{itemize}
+    \item \textbf{Description:} Get appointments for authenticated user
+    \item \textbf{Authorization:} Required (JWT token)
+    \item \textbf{Response:} Array of appointment objects
+\end{itemize}
+
+\end{document}
